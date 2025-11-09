@@ -1,0 +1,297 @@
+{\rtf1\ansi\ansicpg1252\deff0\nouicompat\deflang1033{\fonttbl{\f0\fnil\fcharset1 Segoe UI Emoji;}{\f1\fnil\fcharset0 Calibri;}{\f2\fnil\fcharset1 Cambria Math;}{\f3\fnil Calibri;}}
+{\*\generator Riched20 10.0.19041}{\*\mmathPr\mmathFont2\mwrapIndent1440 }\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang9\u-10178?\u-8736?\f1  AI Development Workflow Assignment\par
+Hospital Readmission & Student Dropout Prediction\par
+Course: AI Development Workflow Date: November 5, 2025 \par
+Name: [Praise Becklyn]\par
+\par
+PART 1: Short Answer Questions (30 Points)\par
+1. Problem Definition (6 Points)\par
+Problem Statement: Predict student dropout rates in higher education to support early intervention and improve retention.\par
+\par
+Objectives:\par
+\par
+Identify at-risk students by the end of the first semester with at least 85% accuracy\par
+\par
+Reduce the overall dropout rate by 15% within two years\par
+\par
+Help advisors focus on the top 20% of students most likely to drop out\par
+\par
+Stakeholders:\par
+\par
+University Administrators: Plan strategically, allocate resources, and meet retention goals\par
+\par
+Academic Advisors: Receive early alerts to support students in time\par
+\par
+Key Performance Indicator (KPI): Achieve \f2\u8805?\f1 85% accuracy in predicting students who will drop out within the next academic year\par
+\par
+2. Data Collection & Preprocessing (8 Points)\par
+Data Sources:\par
+\par
+Student Information System (SIS): GPA, attendance, demographics, financial status, enrollment history\par
+\par
+Learning Management System (LMS): Login frequency, assignment submissions, engagement levels, resource use\par
+\par
+Bias Concern:\par
+\par
+Socioeconomic/Digital Divide: Students from low-income backgrounds may have limited internet access, leading to low LMS activity. This could falsely signal disengagement when the real issue is access, not motivation.\par
+\par
+Preprocessing Steps:\par
+\par
+Missing Data Handling:\par
+\par
+Use median imputation for GPA\par
+\par
+Flag missing attendance as a separate category\par
+\par
+Apply MICE for complex missing patterns\par
+\par
+Normalization:\par
+\par
+Standardize GPA (0\f3\endash\f1 4), attendance (0\f3\endash\f1 100%), and login counts\par
+\par
+Feature Engineering:\par
+\par
+Track GPA trends (improving or declining)\par
+\par
+Calculate engagement ratio (submitted vs. assigned work)\par
+\par
+Encode categorical variables (e.g., one-hot for program, ordinal for year)\par
+\par
+3. Model Development (8 Points)\par
+Chosen Model: Random Forest Classifier\par
+\par
+Why It Works:\par
+\par
+Handles both numerical and categorical data\par
+\par
+Captures complex interactions (e.g., low attendance + declining GPA)\par
+\par
+Provides feature importance for insights\par
+\par
+Resists overfitting and handles class imbalance well\par
+\par
+Data Split (Stratified 70-15-15):\par
+\par
+Training (70%): Learn from Years 1\f3\endash\f1 3\par
+\par
+Validation (15%): Tune parameters using Year 4\par
+\par
+Test (15%): Final evaluation on Year 5\par
+\par
+Stratified: Keeps dropout rate (~15%) consistent across all sets\par
+\par
+Key Hyperparameters:\par
+\par
+n_estimators (50\f3\endash\f1 300): More trees improve accuracy but slow down training. Aim for 100\f3\endash\f1 200.\par
+\par
+max_depth (5\f3\endash\f1 20): Controls tree complexity. Target 10\f3\endash\f1 15 for balance.\par
+\par
+4. Evaluation & Deployment (8 Points)\par
+Evaluation Metrics:\par
+\par
+Recall (Target: 80%): Measures how many actual dropouts are correctly identified. Important to avoid missing at-risk students.\par
+\par
+F1-Score (Target: \f2\u8805?\f1 0.75): Balances recall and precision, especially useful with imbalanced data.\par
+\par
+Concept Drift: Dropout patterns may change over time (e.g., due to scholarships or pandemics), reducing model accuracy.\par
+\par
+Monitoring Strategy:\par
+\par
+Track recall and F1 monthly; alert if they drop more than 5%\par
+\par
+Monitor feature distributions using statistical tests\par
+\par
+Retrain quarterly and A/B test before full rollout\par
+\par
+Deployment Challenge: Real-time data integration is tricky. SIS updates weekly, LMS updates continuously. Solution:\par
+\par
+Use a caching layer\par
+\par
+Schedule data pulls during off-peak hours\par
+\par
+Use fallback values with timestamps when real-time data is missing\par
+\par
+PART 2: Case Study \f3\endash\f1  Hospital Readmission (40 Points)\par
+1. Problem Scope (5 Points)\par
+Problem Statement: Predict the risk of 30-day hospital readmission to reduce preventable cases and improve patient care.\par
+\par
+Objectives:\par
+\par
+Cut readmission rate by 20% (from 18% to 14.4%) within a year\par
+\par
+Identify high-risk patients 24\f3\endash\f1 48 hours before discharge\par
+\par
+Prioritize the top 15% of patients for intensive follow-up care\par
+\par
+Stakeholders:\par
+\par
+Healthcare Providers: Use predictions to plan discharges and follow-ups\par
+\par
+Hospital Administrators: Meet quality standards, avoid penalties, reduce costs\par
+\par
+Patients: Receive better care and support\par
+\par
+Insurance Companies: Benefit from lower readmission rates and value-based care\par
+\par
+2. Data Strategy (10 Points)\par
+Data Sources:\par
+\par
+EHR: Diagnoses, procedures, labs, vitals, medications, length of stay, admission/discharge history\par
+\par
+Demographics & SDOH: Age, gender, race, insurance, zip code (ADI), distance to hospital, living situation\par
+\par
+Ethical Concerns & Mitigations:\par
+\par
+Patient Privacy (HIPAA):\par
+\par
+Use encryption, MFA, access controls, audit logs, and de-identification\par
+\par
+Algorithmic Bias:\par
+\par
+Audit fairness across groups\par
+\par
+Apply equalized odds and adversarial debiasing\par
+\par
+Avoid proxy variables like zip code\par
+\par
+Conduct quarterly external reviews\par
+\par
+Preprocessing Pipeline:\par
+\par
+Merge data using patient ID\par
+\par
+Handle missing values (MICE, flag unknowns)\par
+\par
+Engineer features (e.g., comorbidity index, lab flags, social indicators)\par
+\par
+Normalize and encode variables\par
+\par
+Address class imbalance (SMOTE, class weights)\par
+\par
+Select features using correlation checks and expert review\par
+\par
+3. Model Development (10 Points)\par
+Model: XGBoost\par
+\par
+Why XGBoost:\par
+\par
+High accuracy on tabular data\par
+\par
+Handles missing values\par
+\par
+Built-in regularization\par
+\par
+SHAP values for interpretability\par
+\par
+Fast and efficient\par
+\par
+Confusion Matrix (1,000 patients, 150 readmissions):\par
+\par
+Predicted: No\tab Predicted: Yes\par
+Actual: No\tab 780\tab 70\par
+Actual: Yes\tab 30\tab 120\par
+Metrics:\par
+\par
+Precision: 63.2%\par
+\par
+Recall: 80.0%\par
+\par
+Accuracy: 90.0%\par
+\par
+F1-Score: 70.6%\par
+\par
+Interpretation: High recall ensures most readmissions are caught. Precision is acceptable given the low cost of intervention compared to the cost of missed readmissions.\par
+\par
+4. Deployment (10 Points)\par
+Steps:\par
+\par
+Infrastructure (Weeks 1\f3\endash\f1 4): Secure cloud setup, encrypted APIs, prediction database\par
+\par
+EHR Integration (Weeks 5\f3\endash\f1 8): FHIR APIs, data mapping, alerts\par
+\par
+Pilot (Weeks 9\f3\endash\f1 16): Shadow mode in select units, clinician training, A/B testing\par
+\par
+Full Rollout (Week 17+): Real-time predictions, care coordination, dashboards\par
+\par
+HIPAA Compliance:\par
+\par
+Technical: Encryption, MFA, audit logs, session timeouts\par
+\par
+Administrative: Training, incident response, vendor agreements\par
+\par
+Physical: Secure rooms, privacy screens\par
+\par
+De-identification: Remove 18 identifiers\par
+\par
+Patient Rights: Access to scores, explanations, correction process\par
+\par
+5. Optimization \f3\endash\f1  Overfitting (5 Points)\par
+Method: K-Fold Cross-Validation + Regularization\par
+\par
+Why Overfitting Happens:\par
+\par
+Too many features\par
+\par
+Noisy EHR data\par
+\par
+Complex interactions\par
+\par
+Solutions:\par
+\par
+5-Fold Stratified CV: Detects variance and overfitting\par
+\par
+Regularization:\par
+\par
+L1 (LASSO): Feature selection\par
+\par
+L2 (Ridge): Stabilizes weights\par
+\par
+Gamma: Prevents overly complex trees\par
+\par
+Early Stopping: Stops training when validation AUC plateaus\par
+\par
+Feature Selection: Remove highly correlated features, use RFE\par
+\par
+Success Criteria:\par
+\par
+Accuracy gap <5% between training and validation\par
+\par
+CV standard deviation <0.03\par
+\par
+PART 3: Critical Thinking (20 Points)\par
+1. Ethics & Bias (10 Points)\par
+How Bias Affects Outcomes:\par
+\par
+Historical data reflects systemic inequities\par
+\par
+Models may under-predict risk for Black patients or over-predict for low-income groups\par
+\par
+Feedback loops worsen disparities over time\par
+\par
+Real Example: Obermeyer et al. (2019) found an algorithm underestimated illness severity in Black patients, reducing care access.\par
+\par
+Mitigation Strategy:\par
+\par
+Pre-Processing: Bias audits, stratified sampling, remove proxies\par
+\par
+In-Processing: Equalized odds, adversarial debiasing\par
+\par
+Post-Processing: Group-specific thresholds, calibration\par
+\par
+Monitoring: Dashboards, alerts, external audits, SHAP analysis\par
+\par
+Beyond the Model: Social services, diverse care teams, structural reforms\par
+\par
+2. Trade-offs (10 Points)\par
+Interpretability vs. Accuracy\par
+\par
+Options Compared:\par
+\par
+Deep Neural Network:\par
+\par
+92% accuracy, but black-box\par
+\par
+Only 20% adoption \f2\u8594?\f1  net\lang9\par
+}
+ 
